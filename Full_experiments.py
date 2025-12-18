@@ -45,7 +45,8 @@ inductive_models = {
 
 # **Deep Learning Models (Require Training)**
 deep_models = {
-    "TCCM": "FMAD.FlowMatchingAD", # Our method
+    "TCCM": "FMAD.FlowMatchingAD", # Our method (MLP-based)
+    "TCCMXGBoost": "FMAD.FlowMatchingXGBoost", # Our method (XGBoost-based)
     "VAE": "pyod.models.vae",
     "SO_GAAL": "pyod.models.so_gaal",
     "MO_GAAL": "pyod.models.mo_gaal",
@@ -244,7 +245,12 @@ if __name__ == "__main__":
         hyparam = determine_FMAD_hyperparameters(dataset_name)
         parameters.update({"n_features": X_train.shape[1]})
         parameters.update(hyparam)
-            
+    elif mname == "TCCMXGBoost":
+        from FMAD.FlowMatchingXGBoost import determine_TCCM_XGBoost_hyperparameters
+        hyparam = determine_TCCM_XGBoost_hyperparameters(dataset_name)
+        parameters.update({"n_features": X_train.shape[1]})
+        parameters.update(hyparam)
+
     elif mname in additional_models:
         if mname == "MCM":
             parameters = {"n_features": X_train.shape[1]}

@@ -8,3 +8,12 @@ results_robustness/
 results_ablation/
 *_old
 Rank_*.pdf
+
+results_test/
+
+*.csv
+*.aux
+*.log
+*.out
+
+.claude
